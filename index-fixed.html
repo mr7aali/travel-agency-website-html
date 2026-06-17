@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangladesh Explorer - Premium Travel Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#006a4e',
+                        secondary: '#f42a41',
+                        accent: '#ffad00'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700;900&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+
+        /* Essential animations */
+        @keyframes float { 
+            0%, 100% { transform: translateY(0px); } 
+            50% { transform: translateY(-20px); } 
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #006a4e 0%, #f42a41 100%);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero slider */
+        .hero-slider { position: relative; width: 100%; height: 100vh; overflow: hidden; }
+        .hero-slide {
+            position: absolute; inset: 0;
+            background-size: cover; background-position: center;
+            opacity: 0; transition: opacity 1.5s ease;
+        }
+        .hero-slide.active { opacity: 1; z-index: 1; }
+        .hero-slide::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(0,106,78,0.75) 0%, rgba(0,0,0,0.6) 50%, rgba(244,42,65,0.5) 100%);
+        }
+
+        /* Simple animations */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .fade-in.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+    <!-- Simple Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-lg" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
+                        <i class="fas fa-map-marked-alt text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold gradient-text font-display">Bangladesh Explorer</h1>
+                        <p class="text-xs text-gray-500">PREMIUM TRAVEL EXPERIENCE</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-primary transition-colors">Home</a>
+                    <a href="#destinations" class="text-gray-700 hover:text-primary transition-colors">Destinations</a>
+                    <a href="#packages" class="text-gray-700 hover:text-primary transition-colors">Packages</a>
+                    <a href="#about" class="text-gray-700 hover:text-primary transition-colors">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary transition-colors">Contact</a>
+                </div>
+                
+                <button class="hidden md:block bg-gradient-to-r from-primary to-secondary text-white px-6 py-3 rounded-full font-semibold">
+                    Book Now
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative">
+        <div class="hero-slider">
+            <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1582407947304-fd86f028f716?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+                <div class="relative z-10 h-full flex items-center">
+                    <div class="container mx-auto px-6">
+                        <div class="max-w-4xl text-white">
+                            <h1 class="font-display text-5xl md:text-7xl font-bold leading-tight mb-6">
+                                Discover Beautiful<br>
+                                <span class="text-accent">Bangladesh</span>
+                            </h1>
+                            <p class="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl">
+                                Experience the golden beauty of Bengal with our premium travel packages.
+                            </p>
+                            <div class="flex flex-wrap gap-4">
+                                <button class="bg-secondary hover:bg-secondary/90 text-white px-8 py-4 rounded-full font-semibold transition-all">
+                                    Explore Packages
+                                </button>
+                                <button class="bg-white/20 backdrop-blur border border-white/30 text-white px-8 py-4 rounded-full font-semibold hover:bg-white/30 transition-all">
+                                    Watch Video
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center fade-in">
+                    <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">500+</div>
+                    <p class="text-gray-600">Happy Travelers</p>
+                </div>
+                <div class="text-center fade-in">
+                    <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">50+</div>
+                    <p class="text-gray-600">Destinations</p>
+                </div>
+                <div class="text-center fade-in">
+                    <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">10+</div>
+                    <p class="text-gray-600">Years Experience</p>
+                </div>
+                <div class="text-center fade-in">
+                    <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">100+</div>
+                    <p class="text-gray-600">Tour Packages</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Popular Destinations</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Explore Bangladesh's most beautiful locations</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?ixlib=rb-4.0.3" 
+                             alt="Cox's Bazar" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <h3 class="text-2xl font-bold mb-2">Cox's Bazar</h3>
+                            <p class="text-sm opacity-90">World's longest natural sea beach</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?ixlib=rb-4.0.3" 
+                             alt="Sundarbans" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <h3 class="text-2xl font-bold mb-2">Sundarbans</h3>
+                            <p class="text-sm opacity-90">Royal Bengal Tigers & mangrove forest</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?ixlib=rb-4.0.3" 
+                             alt="Sylhet" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <h3 class="text-2xl font-bold mb-2">Sylhet</h3>
+                            <p class="text-sm opacity-90">Rolling tea gardens & natural beauty</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center space-x-3 mb-4">
+                <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                    <i class="fas fa-map-marked-alt text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold">Bangladesh Explorer</h3>
+            </div>
+            <p class="text-gray-400 mb-6">© 2024 Bangladesh Explorer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for basic functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Bangladesh Explorer loaded successfully!');
+            
+            // Simple fade-in animation
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
